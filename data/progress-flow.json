@@ -1,1 +1,1 @@
-{"backend": "flow", "run_id": "20261129-093026", "steps": {"backend": "done", "collect": "done", "topics": "done", "storyboard": "done"}, "note": "", "updated": "2026-11-29T09:30:33+09:00", "making": {}}
+{"backend": "flow", "run_id": "20261129-093026", "steps": {"backend": "done", "collect": "done", "topics": "done", "storyboard": "done", "refine": "running"}, "note": "", "updated": "2026-11-29T09:30:34+09:00", "making": {}}
