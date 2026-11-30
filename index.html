@@ -116,7 +116,8 @@ function making(m){
   }
   if(m.board){
     const s=stage(w,'2. 콘티');
-    s.appendChild(el('div',null,m.board.title+' · '+m.board.pov+'/'+m.board.subject+(m.board.narration_only?' · 나레이션':'')));
+    s.appendChild(el('div',null,m.board.title+' · '+(m.board.motion?'모션그래픽(인물 없음)':m.board.pov+'/'+m.board.subject)+(m.board.narration_only?' · 나레이션':'')));
+    if(m.video_path)s.appendChild(el('div','mut','경로: '+(m.video_path==='motion'?'모션그래픽 + 정보 오버레이 + Grok 내레이션':'스토리(인물 연기)')+(m.video_path_why?' · '+m.video_path_why:'')));
     s.appendChild(el('div','mut','톤: '+m.board.tone));
     if(m.board_candidates)list(s,m.board_candidates.map(c=>c.votes+'표 · '+c.title+(c.by?' ('+c.by+')':'')));
     if(m.board.characters&&m.board.characters.length){s.appendChild(el('h4',null,'등장인물'));list(s,m.board.characters.map(x=>x.name+': '+x.desc))}
@@ -126,6 +127,7 @@ function making(m){
   if(m.keyframe_image){const s=stage(w,'4. 키프레임 시트'+(m.keyframe_service?' · '+m.keyframe_service:''),true);pic(s,m.keyframe_image,'키프레임')}
   if(m.lesson_effect&&m.lesson_effect.length){const s=stage(w,'교훈 효과 전후 비교');list(s,m.lesson_effect.map(x=>x.verdict+' · '+x.lesson+' — 적용 '+x.runs_with+'회 / 미적용 '+x.runs_without+'회 · 클립 점수 '+(x.clip_with==null?'-':x.clip_with)+' vs '+(x.clip_without==null?'-':x.clip_without)+' · 글자 노출 '+(x.text_with==null?'-':Math.round(x.text_with*100)+'%')+' vs '+(x.text_without==null?'-':Math.round(x.text_without*100)+'%')));s.appendChild(el('div','mut','교훈 목록이 기록된 영상끼리만 비교합니다. 각 5회 이상 쌓이기 전에는 참고용입니다.'))}
   if(m.text_guard&&m.text_guard.length){const s=stage(w,'4-2. 글자 노출 대응');list(s,m.text_guard.map(x=>'클립 '+x.n+' · '+(x.objects&&x.objects.length?x.objects.join(', ')+(x.edited?' → 시작 프레임에서 글자 제거':' → 영상 지시에 글자 금지 추가'):'글자가 생기기 쉬운 물체 없음')))}
+  if(m.narration){const s=stage(w,'4-3. 내레이션 음성 · '+(m.narration.service||'grok')+(m.narration.voice?' · 목소리 '+m.narration.voice:''));if(m.narration.error)s.appendChild(el('div','mut','음성 생성 실패 — 영상이 대본을 직접 말함: '+m.narration.error));list(s,(m.narration.items||[]).map(x=>'클립 '+x.n+' · '+(x.secs!=null?x.secs+'초':'')+(x.match!=null&&x.match<0.9?' · 대본과 다름('+x.match+'): '+x.spoken:'')));if(m.narration_mix&&m.narration_mix.length)list(s,m.narration_mix.map(x=>'클립 '+x.n+' 합성 · 영상 '+x.clip_s+'초 / 음성 '+x.voice_s+'초'+(x.tempo>1?' · '+x.tempo+'배속':'')+(x.extended_s>0?' · 마지막 장면 '+x.extended_s+'초 연장':'')))}
   if(m.overlay_images&&m.overlay_images.length){const s=stage(w,'5. 오버레이 그래픽',true);m.overlay_images.forEach(o=>{pic(s,o.img,'오버레이 '+o.n);s.appendChild(el('div','mut','클립 '+o.n+(o.kind?' · '+o.kind:'')+' · '+(o.lines||[]).join(' / ')))})}
   if(m.board){
     m.board.clips.forEach((c,k)=>{
@@ -207,7 +209,7 @@ function render(){
 }
 function go(p){page=p;history.replaceState(null,'','?page='+p);render();window.scrollTo(0,0)}
 
-const STEPS=[['backend','영상 서비스 선택'],['collect','자료 수집'],['topics','소재 선정'],['storyboard','콘티 확정'],['refine','시나리오 보완'],['profile_image','프로필 이미지'],['keyframe_image','키프레임 이미지'],['frames','클립별 시작 프레임'],['textguard','글자 노출 대응'],['scripts','대본'],['overlays','오버레이 그래픽'],['clips','클립 생성·검토'],['assemble','영상 합치기'],['reflect','반성과 교훈'],['publish','발행']];
+const STEPS=[['backend','영상 서비스 선택'],['collect','자료 수집'],['topics','소재 선정'],['storyboard','콘티 확정'],['refine','시나리오 보완'],['profile_image','프로필 이미지'],['keyframe_image','키프레임 이미지'],['frames','클립별 시작 프레임'],['textguard','글자 노출 대응'],['scripts','대본'],['narration','내레이션 음성'],['overlays','오버레이 그래픽'],['clips','클립 생성·검토'],['assemble','영상 합치기'],['reflect','반성과 교훈'],['publish','발행']];
 const liveEl=document.getElementById('live');
 const BACKENDS=[['gemini','Gemini'],['flow','Flow'],['qwen','Qwen'],['auto','자동 선택'],['','']];
 const liveData={};let liveSig='',lastRuns={},reloadTimer=null;

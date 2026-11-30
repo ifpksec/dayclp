@@ -27,6 +27,10 @@ on:
         description: gallery video id to regenerate from its scenario and reviews (needs backend)
         required: false
         default: ''
+      path:
+        description: video path story or motion (empty picks one at random for each new video)
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -141,6 +145,7 @@ jobs:
           DAYCLP_REGENERATE: ${{ inputs.regenerate }}
           DAYCLP_CLIPS: ${{ inputs.clips }}
           DAYCLP_VIDEO_BACKEND: ${{ matrix.backend }}
+          DAYCLP_PATH: ${{ inputs.path }}
         run: |
           git rev-parse HEAD
           python main.py
