@@ -1,1 +1,1 @@
-{"backend": "qwen", "run_id": "20261223-014256", "steps": {"backend": "done", "collect": "done", "topics": "done", "storyboard": "done", "profile_image": "done", "keyframe_image": "done", "frames": "done", "textguard": "done", "scripts": "done", "narration": "done", "overlays": "done", "clips": "done", "assemble": "done", "reflect": "done", "publish": "done"}, "note": "", "updated": "2026-12-23T01:43:48+09:00", "making": {}}
+{"backend": "qwen", "run_id": "20261223-060203", "steps": {"backend": "done"}, "note": "", "updated": "2026-12-23T06:02:03+09:00", "making": {}}
