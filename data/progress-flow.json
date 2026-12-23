@@ -1,1 +1,1 @@
-{"backend": "flow", "run_id": "20261224-062457", "steps": {"backend": "running"}, "note": "", "updated": "2026-12-24T06:24:57+09:00", "making": {}}
+{"backend": "flow", "run_id": "20261224-062457", "steps": {"backend": "done"}, "note": "video path: motion (무작위 선택(모션 확률 50%))", "updated": "2026-12-24T06:25:00+09:00", "making": {}}
