@@ -1,1 +1,1 @@
-{"backend": "gemini", "run_id": "20270101-060129", "steps": {"backend": "done"}, "note": "", "updated": "2027-01-01T06:01:29+09:00", "making": {}}
+{"backend": "gemini", "run_id": "20270101-060129", "steps": {"backend": "done", "collect": "done"}, "note": "", "updated": "2027-01-01T06:01:41+09:00", "making": {}}
